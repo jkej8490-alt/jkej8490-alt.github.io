@@ -822,6 +822,62 @@ h2.title{
   text-align:center;color:rgba(247,244,236,.85);font-size:13px;font-weight:600;padding:0 22px;
   letter-spacing:.02em}
 
+/* ── 방문예약 신청 폼 ─────────────────────────────── */
+.rform{
+  position:relative;max-width:820px;margin:34px auto 0;text-align:left;
+  background:var(--white);border:1.5px solid var(--gold-edge);border-radius:5px;
+  box-shadow:0 0 0 4px rgba(197,155,62,.1),0 26px 44px -38px rgba(14,34,68,.55);
+  padding:clamp(22px,4vw,32px) clamp(18px,3.6vw,32px) clamp(24px,4vw,32px);
+  scroll-margin-top:calc(88px + env(safe-area-inset-top));
+}
+.rform__hd{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--latin);font-size:13px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dp);
+}
+.rform__hd::before{content:"";width:7px;height:7px;flex:none;
+  background:var(--gold-lt);transform:rotate(45deg)}
+.rform__title{margin-top:10px;font-family:var(--sans);font-weight:800;
+  font-size:clamp(20px,4.8vw,26px);line-height:1.4;letter-spacing:-.03em;color:var(--navy)}
+.rform__sub{margin-top:8px;font-size:14.5px;font-weight:500;line-height:1.65;color:var(--ink-2)}
+.rform__grid{display:grid;gap:14px;margin-top:20px}
+@media (min-width:640px){.rform__grid{grid-template-columns:1fr 1fr}
+  .rform__field--full{grid-column:1/-1}}
+.rform__field{display:block}
+.rform__field > span{display:block;font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.rform__field > span em{font-style:normal;color:#B3261E;font-weight:800;margin-left:2px}
+.rform__field input,.rform__field select{
+  width:100%;margin-top:7px;min-height:54px;padding:0 14px;
+  font-family:var(--sans);font-size:16.5px;font-weight:600;color:var(--ink);
+  background:#FFFDF7;border:1.5px solid #D8C79A;border-radius:3px;
+  -webkit-appearance:none;appearance:none;
+}
+.rform__field select{
+  padding-right:42px;background-repeat:no-repeat;background-position:right 15px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230E2244' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.rform__field input::placeholder{color:#8A8F99;font-weight:500}
+.rform__field input:focus,.rform__field select:focus{
+  outline:3px solid rgba(46,104,190,.32);outline-offset:1px;border-color:var(--royal);background:#FFFFFF;
+}
+.rform__agree{
+  display:flex;gap:10px;align-items:flex-start;margin-top:18px;
+  padding:15px 16px;border-radius:4px;border:1.5px solid #E2CE9C;border-left:5px solid var(--gold-edge);
+  background:linear-gradient(180deg,#FFFDF7 0%,#FBF6E8 100%);
+}
+.rform__agree input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#1A4285}
+.rform__agree b{display:block;font-size:14.5px;font-weight:800;color:var(--navy)}
+.rform__agree small{display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--ink-3);line-height:1.62}
+.rform__submit{width:100%;margin-top:20px;min-height:62px;font-size:17.5px}
+.rform__submit[disabled]{opacity:.62;cursor:progress}
+.rform__status{margin-top:14px;font-size:14.5px;font-weight:700;line-height:1.6;border-radius:4px;padding:14px 16px}
+.rform__status--ok{color:var(--navy);background:linear-gradient(180deg,#F8FBFF 0%,#E7F1FD 100%);
+  border:1.5px solid var(--ice-line);border-left:5px solid var(--royal)}
+.rform__status--ok b{display:block;font-size:16.5px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.rform__status--err{color:#7A1A14;background:#FFF6F4;border:1.5px solid #E8C4BF;border-left:5px solid #B3261E}
+.rform__status--err a{color:#B3261E;font-weight:800;text-decoration:underline}
+.rform[hidden]{display:none}
+
 /* ── 유틸 ───────────────────────────────────────────── */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
@@ -894,7 +950,7 @@ h2.title{
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 006 6L15 14l5 2v4a1 1 0 01-1 1A16 16 0 013 5a1 1 0 011-1z"/></svg>
           1600-5602 전화 상담
         </a>
-        <a class="btn btn--line" href="https://housemodel5602.creatorlink.net/" target="_blank" rel="noopener">
+        <a class="btn btn--line" href="#reserve-form">
           온라인 방문예약
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
         </a>
@@ -1331,6 +1387,57 @@ h2.title{
       <div class="step"><b><i>3</i>안내데스크 확인</b><span>안내데스크에 문자명함을 보여주시면 선물을 드립니다.</span></div>
     </div>
 
+    <!-- 방문예약 신청 폼 -->
+    <form class="rform" id="reserve-form" action="https://formsubmit.co/soa1019@naver.com" method="POST">
+      <p class="rform__hd">Online Reservation</p>
+      <h3 class="rform__title">온라인으로 사전 방문예약 신청</h3>
+      <p class="rform__sub">아래 내용을 남겨 주시면 확인 후 <b>문자명함</b>을 보내 드립니다. 모델하우스는 사전 예약 후 관람하실 수 있습니다.</p>
+
+      <div class="rform__grid">
+        <label class="rform__field">
+          <span>성함 <em>*</em></span>
+          <input type="text" name="성함" required autocomplete="name" placeholder="예: 홍길동">
+        </label>
+        <label class="rform__field">
+          <span>연락처 <em>*</em></span>
+          <input type="tel" name="연락처" required inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678">
+        </label>
+        <label class="rform__field">
+          <span>방문 희망일시 <em>*</em></span>
+          <input type="text" name="방문 희망일시" required placeholder="예: 12월 8일 오후 2시">
+        </label>
+        <label class="rform__field">
+          <span>관심 타입</span>
+          <select name="관심 타입">
+            <option value="상담 후 결정" selected>상담 후 결정</option>
+            <option value="전용 84㎡A">전용 84㎡A</option>
+            <option value="전용 84㎡B">전용 84㎡B</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="rform__agree">
+        <input type="checkbox" name="개인정보 동의" value="동의함" required>
+        <span>
+          <b>개인정보 수집·이용에 동의합니다 (필수)</b>
+          <small>수집항목: 성함·연락처·방문희망일시 / 수집목적: 모델하우스 방문예약 및 문자명함 안내 / 보유기간: 상담 종료 시까지</small>
+        </span>
+      </label>
+
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+      <p class="rform__status rform__status--ok" id="rf-done" role="status" aria-live="polite" hidden>
+        <b>방문예약이 접수되었습니다!</b>
+        예약 후 받으신 문자명함을 안내데스크에 보여주세요.
+      </p>
+      <p class="rform__status rform__status--err" id="rf-error" role="alert" hidden>
+        전송이 되지 않았습니다. 잠시 후 다시 시도하시거나 <a href="tel:16005602">1600-5602</a>로 전화 주세요.
+      </p>
+
+      <button class="btn btn--navy rform__submit" type="submit" id="rf-submit">사전 방문예약 신청하기</button>
+      <p class="note" style="margin-top:12px">※ 신청 내용은 담당자에게 전달되며, 확인 후 문자명함을 보내 드립니다. 급하시면 <a href="tel:16005602" style="color:var(--royal);font-weight:800">1600-5602</a>로 전화 주세요.</p>
+    </form>
+
     <div class="invitecard">
       <figure class="invitecard__media">
         <img src="img/vip-gift.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
@@ -1347,7 +1454,7 @@ h2.title{
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 006 6L15 14l5 2v4a1 1 0 01-1 1A16 16 0 013 5a1 1 0 011-1z"/></svg>
         <span><b>전화 연결</b><i>1600-5602</i></span>
       </a>
-      <a class="btn btn--line" href="https://housemodel5602.creatorlink.net/" target="_blank" rel="noopener">
+      <a class="btn btn--line" href="#reserve-form">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
         <span><b>온라인 방문예약</b><i>Reservation</i></span>
       </a>
@@ -1435,6 +1542,98 @@ h2.title{
       if (e.key === 'ArrowLeft')  { e.preventDefault(); var p = tabs[(i-1+tabs.length)%tabs.length]; p.focus(); selectTab(p); }
     });
   });
+
+  /* 방문예약 신청 → 담당자 네이버 메일(formsubmit) */
+  var rform = document.getElementById('reserve-form');
+  if (rform) {
+    var rbtn = document.getElementById('rf-submit'),
+        rdone = document.getElementById('rf-done'),
+        rerr = document.getElementById('rf-error'),
+        rlabel = rbtn.textContent;
+    rform.addEventListener('submit', function(e){
+      if (!window.fetch) return;
+      e.preventDefault();
+      rerr.hidden = true; rdone.hidden = true;
+      var el = rform.elements;
+      var payload = {
+        _subject: '[엘리프 시흥 더프라임] 새 방문예약 신청',
+        _template: 'table',
+        _captcha: 'false',
+        '성함': el['성함'].value.trim(),
+        '연락처': el['연락처'].value.trim(),
+        '방문 희망일시': el['방문 희망일시'].value.trim(),
+        '관심 타입': el['관심 타입'].value,
+        '개인정보 동의': el['개인정보 동의'].checked ? '동의함' : '미동의',
+        '신청 시각': new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }),
+        '신청 페이지': location.href
+      };
+      rbtn.disabled = true;
+      rbtn.textContent = '전송 중…';
+      rbtn.setAttribute('aria-busy', 'true');
+      function reset(){ rbtn.disabled = false; rbtn.textContent = rlabel; rbtn.removeAttribute('aria-busy'); }
+      fetch('https://formsubmit.co/ajax/soa1019@naver.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().catch(function(){ return { success: 'true' }; });
+      }).then(function(data){
+        if (data && (data.success === 'false' || data.success === false)) throw new Error('rejected');
+        rform.reset();
+        reset();
+        rdone.hidden = false;
+        if (rdone.scrollIntoView) rdone.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }).catch(function(){
+        reset();
+        rerr.hidden = false;
+      });
+    });
+  }
+
+  /* 방문예약 폼으로 이동 — 아래쪽 이미지가 지연 로딩되며 위치가 밀리는 것을 보정 */
+  (function(){
+    var target = document.getElementById('reserve-form');
+    if (!target) return;
+    var links = document.querySelectorAll('a[href="#reserve-form"]');
+    if (!links.length) return;
+    function offsetTop(){
+      var h = document.getElementById('hdr');
+      var hh = h ? h.getBoundingClientRect().height : 0;
+      return hh + 14;
+    }
+    function jump(){ window.scrollTo(0, Math.max(0, Math.round(target.getBoundingClientRect().top + window.pageYOffset - offsetTop()))); }
+    function go(e){
+      if (e) e.preventDefault();
+      var root = document.documentElement, prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      jump();
+      root.style.scrollBehavior = prev;
+      try { if (history.replaceState) history.replaceState(null, '', '#reserve-form'); } catch (err) {}
+      var stop = false;
+      function cancel(){ stop = true; }
+      ['touchstart','wheel','keydown','mousedown'].forEach(function(t){
+        window.addEventListener(t, cancel, { passive: true });
+      });
+      var tries = 0;
+      var timer = setInterval(function(){
+        tries++;
+        var d = target.getBoundingClientRect().top - offsetTop();
+        if (!stop && Math.abs(d) > 10){
+          root.style.scrollBehavior = 'auto';
+          jump();
+          root.style.scrollBehavior = prev;
+        }
+        if (tries > 24 || stop){
+          clearInterval(timer);
+          ['touchstart','wheel','keydown','mousedown'].forEach(function(t){
+            window.removeEventListener(t, cancel);
+          });
+        }
+      }, 150);
+    }
+    for (var i = 0; i < links.length; i++) links[i].addEventListener('click', go);
+  })();
 
   /* 이미지 뷰어 */
   var lb = document.getElementById('lb'),
