@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://jkej8490-alt.github.io/elif-siheung-theprime/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jkej8490-alt.github.io/elif-siheung-theprime/img/og-image.jpg</image:loc>
+      <image:title>엘리프 시흥 더프라임 단지 조감도</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jkej8490-alt.github.io/elif-siheung-theprime/img/real-living-wide.jpg</image:loc>
+      <image:title>엘리프 시흥 더프라임 모델하우스 거실·다이닝</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jkej8490-alt.github.io/elif-siheung-theprime/img/real-kitchen-island.jpg</image:loc>
+      <image:title>엘리프 시흥 더프라임 모델하우스 아일랜드 주방</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jkej8490-alt.github.io/elif-siheung-theprime/img/plan84a.jpg</image:loc>
+      <image:title>엘리프 시흥 더프라임 전용 84㎡A 평면도</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jkej8490-alt.github.io/elif-siheung-theprime/img/siteplan.jpg</image:loc>
+      <image:title>엘리프 시흥 더프라임 단지배치도</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jkej8490-alt.github.io/elif-siheung-theprime/img/locmap.jpg</image:loc>
+      <image:title>엘리프 시흥 더프라임 입지 안내도</image:title>
+    </image:image>
+  </url>
+</urlset>
