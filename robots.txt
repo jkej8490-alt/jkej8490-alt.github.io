@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jkej8490-alt.github.io/elif-siheung-theprime/sitemap.xml
+Sitemap: https://jkej8490-alt.github.io/sitemap.xml
