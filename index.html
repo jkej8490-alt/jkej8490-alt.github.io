@@ -1388,7 +1388,10 @@ h2.title{
     </div>
 
     <!-- 방문예약 신청 폼 -->
-    <form class="rform" id="reserve-form" action="https://formsubmit.co/soa1019@naver.com" method="POST">
+    <form class="rform" id="reserve-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="56f0b67b-a7db-4ec3-b9a1-4cb45c4f45c7">
+      <input type="hidden" name="subject" value="[엘리프 시흥 더프라임] 새 방문예약 신청">
+      <input type="hidden" name="from_name" value="엘리프 시흥 더프라임 분양 안내">
       <p class="rform__hd">Online Reservation</p>
       <h3 class="rform__title">온라인으로 사전 방문예약 신청</h3>
       <p class="rform__sub">아래 내용을 남겨 주시면 확인 후 <b>문자명함</b>을 보내 드립니다. 모델하우스는 사전 예약 후 관람하실 수 있습니다.</p>
@@ -1424,7 +1427,7 @@ h2.title{
         </span>
       </label>
 
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
       <p class="rform__status rform__status--ok" id="rf-done" role="status" aria-live="polite" hidden>
         <b>방문예약이 접수되었습니다!</b>
@@ -1543,15 +1546,15 @@ h2.title{
     });
   });
 
-  /* 방문예약 신청 → 담당자 네이버 메일(formsubmit) */
-  var WEB3FORMS_KEY = ''; /* 대체 전송 키를 넣으면 formsubmit 장애 시 자동으로 이쪽으로 전송됩니다 */
+  /* 방문예약 신청 → 담당자 메일(Web3Forms) */
+  var WEB3FORMS_KEY = '56f0b67b-a7db-4ec3-b9a1-4cb45c4f45c7';
   var rform = document.getElementById('reserve-form');
   if (rform) {
     var rbtn = document.getElementById('rf-submit'),
         rdone = document.getElementById('rf-done'),
         rerr = document.getElementById('rf-error'),
         rlabel = rbtn.textContent;
-    /* 전송 도우미 — formsubmit이 응답하지 않으면 WEB3FORMS_KEY가 있을 때 대체 전송 */
+    /* 전송 도우미 — Web3Forms가 돌려주는 JSON의 success 값으로 성공 여부를 판정 */
     function postJSON(url, obj){
       return fetch(url, {
         method: 'POST',
@@ -1571,9 +1574,6 @@ h2.title{
       rerr.hidden = true; rdone.hidden = true;
       var el = rform.elements;
       var payload = {
-        _subject: '[엘리프 시흥 더프라임] 새 방문예약 신청',
-        _template: 'table',
-        _captcha: 'false',
         '성함': el['성함'].value.trim(),
         '연락처': el['연락처'].value.trim(),
         '방문 희망일시': el['방문 희망일시'].value.trim(),
@@ -1586,17 +1586,11 @@ h2.title{
       rbtn.textContent = '전송 중…';
       rbtn.setAttribute('aria-busy', 'true');
       function reset(){ rbtn.disabled = false; rbtn.textContent = rlabel; rbtn.removeAttribute('aria-busy'); }
-      postJSON('https://formsubmit.co/ajax/soa1019@naver.com', payload)
-        .catch(function(){
-          if (!WEB3FORMS_KEY) throw new Error('no backup relay');
-          var w = { access_key: WEB3FORMS_KEY,
-                    subject: payload._subject,
-                    from_name: '엘리프 시흥 더프라임 분양 안내' };
-          Object.keys(payload).forEach(function(k){
-            if (k.charAt(0) !== '_') w[k] = payload[k];
-          });
-          return postJSON('https://api.web3forms.com/submit', w);
-        })
+      var w = { access_key: WEB3FORMS_KEY,
+                subject: '[엘리프 시흥 더프라임] 새 방문예약 신청',
+                from_name: '엘리프 시흥 더프라임 분양 안내' };
+      Object.keys(payload).forEach(function(k){ w[k] = payload[k]; });
+      postJSON('https://api.web3forms.com/submit', w)
         .then(function(){
           rform.reset();
           reset();
