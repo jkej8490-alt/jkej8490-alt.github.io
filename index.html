@@ -1544,12 +1544,27 @@ h2.title{
   });
 
   /* 방문예약 신청 → 담당자 네이버 메일(formsubmit) */
+  var WEB3FORMS_KEY = ''; /* 대체 전송 키를 넣으면 formsubmit 장애 시 자동으로 이쪽으로 전송됩니다 */
   var rform = document.getElementById('reserve-form');
   if (rform) {
     var rbtn = document.getElementById('rf-submit'),
         rdone = document.getElementById('rf-done'),
         rerr = document.getElementById('rf-error'),
         rlabel = rbtn.textContent;
+    /* 전송 도우미 — formsubmit이 응답하지 않으면 WEB3FORMS_KEY가 있을 때 대체 전송 */
+    function postJSON(url, obj){
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(obj)
+      }).then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().catch(function(){ return { success: 'true' }; });
+      }).then(function(d){
+        if (d && (d.success === false || d.success === 'false')) throw new Error('rejected');
+        return d;
+      });
+    }
     rform.addEventListener('submit', function(e){
       if (!window.fetch) return;
       e.preventDefault();
@@ -1571,23 +1586,26 @@ h2.title{
       rbtn.textContent = '전송 중…';
       rbtn.setAttribute('aria-busy', 'true');
       function reset(){ rbtn.disabled = false; rbtn.textContent = rlabel; rbtn.removeAttribute('aria-busy'); }
-      fetch('https://formsubmit.co/ajax/soa1019@naver.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function(res){
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json().catch(function(){ return { success: 'true' }; });
-      }).then(function(data){
-        if (data && (data.success === 'false' || data.success === false)) throw new Error('rejected');
-        rform.reset();
-        reset();
-        rdone.hidden = false;
-        if (rdone.scrollIntoView) rdone.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      }).catch(function(){
-        reset();
-        rerr.hidden = false;
-      });
+      postJSON('https://formsubmit.co/ajax/soa1019@naver.com', payload)
+        .catch(function(){
+          if (!WEB3FORMS_KEY) throw new Error('no backup relay');
+          var w = { access_key: WEB3FORMS_KEY,
+                    subject: payload._subject,
+                    from_name: '엘리프 시흥 더프라임 분양 안내' };
+          Object.keys(payload).forEach(function(k){
+            if (k.charAt(0) !== '_') w[k] = payload[k];
+          });
+          return postJSON('https://api.web3forms.com/submit', w);
+        })
+        .then(function(){
+          rform.reset();
+          reset();
+          rdone.hidden = false;
+          if (rdone.scrollIntoView) rdone.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }).catch(function(){
+          reset();
+          rerr.hidden = false;
+        });
     });
   }
 
