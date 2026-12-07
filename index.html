@@ -6,7 +6,8 @@
 <title>엘리프 시흥 더프라임 분양 안내 | 시흥거모 공공택지 84㎡ 5억원대</title>
 <meta name="description" content="시흥거모 공공택지 분양가 상한제 적용, 전용 84㎡ 5억원대. 청약통장 없이 원하는 동·호수를 고르는 자율계약제. 계약금 5%(1차 1,000만 원). 방문예약 후 안내데스크에 문자명함을 보여주시면 선물 증정. 대표번호 1600-5602">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <meta name="robots" content="index, follow">
 <meta name="author" content="엘리프 시흥 더프라임 분양 안내">
 <meta name="naver-site-verification" content="25e71afa67d459eb46f463839d0e893e62e9d4ee" />
@@ -30,7 +31,7 @@
 /* ── 기본 ───────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  color-scheme:light;
+  color-scheme:light only;
   --white:#FFFFFF; --paper:#FAFCFF; --ivory:#F4F7FB; --ecru:#EDF2F8;
   /* 샴페인 골드 */
   --gold:#B3872F; --gold-dp:#8A6420; --gold-lt:#D4AF37; --gold-hi:#EBD189; --bronze:#7A5510;
@@ -49,7 +50,8 @@
   /* 라벨도 같은 고딕으로 — 어떤 폰에서도 얇은 명조로 떨어지지 않게 */
   --latin:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
 }
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background-color:#FFFFFF}
+html,body{background-color:#FFFFFF;color-scheme:light only;forced-color-adjust:none}
 body{
   margin:0;background:var(--white);color:var(--ink-body);
   font-family:var(--sans);font-size:16.5px;line-height:1.76;
